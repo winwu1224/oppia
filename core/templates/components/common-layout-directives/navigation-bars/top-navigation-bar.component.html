@@ -524,9 +524,11 @@
       </ul>
     </li>
 
+    <!-- Only show login dropdown menu after user authentication satus is determined -->
     <li ngbDropdown
-        *ngIf="!userIsLoggedIn && username !== '' && !pageIsIframed"
+        *ngIf="userStatusLoaded && !userIsLoggedIn && username !== '' && !pageIsIframed"
         class="nav-item oppia-navbar-clickable-dropdown dropdown">
+
       <div class="oppia-navbar-button-container dropdown oppia-navbar-button-container-extra-info sinin">
         <button ngbDropdownToggle
                 class="btn dropdown-toggle oppia-navbar-button e2e-mobile-test-login sinin"

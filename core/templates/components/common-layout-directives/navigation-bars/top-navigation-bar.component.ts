@@ -99,6 +99,8 @@ export class TopNavigationBarComponent implements OnInit, OnDestroy {
   isBlogAdmin: boolean = false;
   isBlogPostEditor: boolean = false;
   userIsLoggedIn: boolean = false;
+  // When the user status is being requested from the backend
+  userStatusLoaded: boolean = false;
   currentUrl!: string;
   userMenuIsShown: boolean = false;
   inClassroomPage: boolean = false;
@@ -312,6 +314,8 @@ export class TopNavigationBarComponent implements OnInit, OnDestroy {
             AppConstants.DEFAULT_PROFILE_IMAGE_WEBP_PATH
           );
       }
+      // Mark that the user status has been loaded after check is complete
+      this.userStatusLoaded = true;
     });
 
     for (var i = 0; i < this.NAV_ELEMENTS_ORDER.length; i++) {
